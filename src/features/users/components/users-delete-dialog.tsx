@@ -13,12 +13,14 @@ type UserDeleteDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   currentRow: User
+  returnFocusElement?: HTMLElement | null
 }
 
 export function UsersDeleteDialog({
   open,
   onOpenChange,
   currentRow,
+  returnFocusElement,
 }: UserDeleteDialogProps) {
   const [value, setValue] = useState('')
 
@@ -84,6 +86,7 @@ export function UsersDeleteDialog({
       }
       confirmText='Delete'
       destructive
+      returnFocusElement={returnFocusElement}
     />
   )
 }

@@ -22,6 +22,7 @@ type ConfirmDialogProps = {
   isLoading?: boolean
   className?: string
   children?: React.ReactNode
+  returnFocusElement?: HTMLElement | null
 } & (
   | { form: string; handleConfirm?: undefined }
   | { form?: undefined; handleConfirm: () => void }
@@ -40,11 +41,19 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
     disabled = false,
     form,
     handleConfirm,
+    returnFocusElement,
     ...actions
   } = props
   return (
     <AlertDialog {...actions}>
-      <AlertDialogContent className={cn(className && className)}>
+      <AlertDialogContent
+        className={cn(className && className)}
+        onCloseAutoFocus={(event) => {
+          if (!returnFocusElement) return
+          event.preventDefault()
+          returnFocusElement.focus()
+        }}
+      >
         <AlertDialogHeader className='text-start'>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription asChild>

@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { DotsHorizontalIcon } from '@radix-ui/react-icons'
 import { type Row } from '@tanstack/react-table'
 import { Trash2 } from 'lucide-react'
@@ -28,17 +29,19 @@ export function DataTableRowActions<TData>({
 }: DataTableRowActionsProps<TData>) {
   const task = taskSchema.parse(row.original)
 
-  const { setOpen, setCurrentRow } = useTasks()
+  const { setOpen, setCurrentRow, setReturnFocusElement } = useTasks()
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <Button
+          ref={triggerRef}
           variant='ghost'
           className='flex h-8 w-8 p-0 data-[state=open]:bg-muted'
+          aria-label={`Open actions for ${task.id}`}
         >
-          <DotsHorizontalIcon className='h-4 w-4' />
-          <span className='sr-only'>Open menu</span>
+          <DotsHorizontalIcon aria-hidden='true' className='h-4 w-4' />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-40'>
@@ -68,9 +71,11 @@ export function DataTableRowActions<TData>({
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onClick={() => {
+            setReturnFocusElement(triggerRef.current)
             setCurrentRow(task)
             setOpen('delete')
           }}
+          variant='destructive'
         >
           Delete
           <DropdownMenuShortcut>

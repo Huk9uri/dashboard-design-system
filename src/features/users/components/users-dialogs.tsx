@@ -4,7 +4,8 @@ import { UsersInviteDialog } from './users-invite-dialog'
 import { useUsers } from './users-provider'
 
 export function UsersDialogs() {
-  const { open, setOpen, currentRow, setCurrentRow } = useUsers()
+  const { open, setOpen, currentRow, setCurrentRow, returnFocusElement } =
+    useUsers()
   return (
     <>
       <UsersActionDialog
@@ -43,6 +44,7 @@ export function UsersDialogs() {
               }, 500)
             }}
             currentRow={currentRow}
+            returnFocusElement={returnFocusElement}
           />
         </>
       )}

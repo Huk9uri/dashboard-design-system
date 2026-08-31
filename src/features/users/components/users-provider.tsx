@@ -9,6 +9,10 @@ type UsersContextType = {
   setOpen: (str: UsersDialogType | null) => void
   currentRow: User | null
   setCurrentRow: React.Dispatch<React.SetStateAction<User | null>>
+  returnFocusElement: HTMLElement | null
+  setReturnFocusElement: React.Dispatch<
+    React.SetStateAction<HTMLElement | null>
+  >
 }
 
 const UsersContext = React.createContext<UsersContextType | null>(null)
@@ -16,9 +20,20 @@ const UsersContext = React.createContext<UsersContextType | null>(null)
 export function UsersProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useDialogState<UsersDialogType>(null)
   const [currentRow, setCurrentRow] = useState<User | null>(null)
+  const [returnFocusElement, setReturnFocusElement] =
+    useState<HTMLElement | null>(null)
 
   return (
-    <UsersContext value={{ open, setOpen, currentRow, setCurrentRow }}>
+    <UsersContext
+      value={{
+        open,
+        setOpen,
+        currentRow,
+        setCurrentRow,
+        returnFocusElement,
+        setReturnFocusElement,
+      }}
+    >
       {children}
     </UsersContext>
   )

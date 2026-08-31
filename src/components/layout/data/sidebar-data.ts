@@ -19,6 +19,7 @@ import {
   MessagesSquare,
   ShieldCheck,
   AudioWaveform,
+  CalendarDays,
   Command,
   GalleryVerticalEnd,
 } from 'lucide-react'
@@ -61,6 +62,11 @@ export const sidebarData: SidebarData = {
           title: 'Tasks',
           url: '/tasks',
           icon: ListTodo,
+        },
+        {
+          title: 'Appointments',
+          url: '/appointments',
+          icon: CalendarDays,
         },
         {
           title: 'Apps',

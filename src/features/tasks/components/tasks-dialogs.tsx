@@ -5,7 +5,8 @@ import { TasksMutateDrawer } from './tasks-mutate-drawer'
 import { useTasks } from './tasks-provider'
 
 export function TasksDialogs() {
-  const { open, setOpen, currentRow, setCurrentRow } = useTasks()
+  const { open, setOpen, currentRow, setCurrentRow, returnFocusElement } =
+    useTasks()
   return (
     <>
       <TasksMutateDrawer
@@ -37,6 +38,7 @@ export function TasksDialogs() {
           <ConfirmDialog
             key='task-delete'
             destructive
+            returnFocusElement={returnFocusElement}
             open={open === 'delete'}
             onOpenChange={() => {
               setOpen('delete')

@@ -9,6 +9,10 @@ type TasksContextType = {
   setOpen: (str: TasksDialogType | null) => void
   currentRow: Task | null
   setCurrentRow: React.Dispatch<React.SetStateAction<Task | null>>
+  returnFocusElement: HTMLElement | null
+  setReturnFocusElement: React.Dispatch<
+    React.SetStateAction<HTMLElement | null>
+  >
 }
 
 const TasksContext = React.createContext<TasksContextType | null>(null)
@@ -16,9 +20,20 @@ const TasksContext = React.createContext<TasksContextType | null>(null)
 export function TasksProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useDialogState<TasksDialogType>(null)
   const [currentRow, setCurrentRow] = useState<Task | null>(null)
+  const [returnFocusElement, setReturnFocusElement] =
+    useState<HTMLElement | null>(null)
 
   return (
-    <TasksContext value={{ open, setOpen, currentRow, setCurrentRow }}>
+    <TasksContext
+      value={{
+        open,
+        setOpen,
+        currentRow,
+        setCurrentRow,
+        returnFocusElement,
+        setReturnFocusElement,
+      }}
+    >
       {children}
     </TasksContext>
   )
